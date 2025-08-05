@@ -1,0 +1,76 @@
+.btn-view-pricing {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 28px;
+  background-color: #00ffcc;
+  color: #121238;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-view-pricing:hover {
+  background-color: #00bba3;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+.featured {
+  border-color: #ff00cc;
+  background: linear-gradient(to bottom, #1e1e2e, #15151f);
+}
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #060035, #000e3b);
+  color: #fff;
+}
+
+.navbar {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex; /* Makes the items go side by side */
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li a {
+  color: #00c6ff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  background: #00c6ff;
+  color: #000e3b;
+}
+html {
+  scroll-behavior: smooth;
+}
+.profile-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.profile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #00f2ff;
+}

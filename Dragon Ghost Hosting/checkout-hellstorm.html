@@ -1,0 +1,34 @@
+<!-- checkout-hellstorm.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout – Hellstorm</title>
+  <script src="https://www.paypal.com/sdk/js?client-id=AZaAPPMOmY3pgZSQ2Dvbr7pX8t-zbiUnSjytSn5rUfPa0Z4UmGGy-0yhD5V1Hw225hXDz3jO0uh6kJq9&currency=USD"></script>
+  <style>
+    body { background-color: #0d0d1f; color: white; font-family: sans-serif; text-align: center; padding: 50px; }
+    #paypal-button-container { margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <h1>Hellstorm Plan - $69.99</h1>
+  <p>32 GB RAM Minecraft Server Hosting</p>
+  <div id="paypal-button-container"></div>
+
+  <script>
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            amount: { value: '69.99' }
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        alert('Transaction completed!');
+        window.location.href = 'create-server.html';
+      }
+    }).render('#paypal-button-container');
+  </script>
+</body>
+</html>

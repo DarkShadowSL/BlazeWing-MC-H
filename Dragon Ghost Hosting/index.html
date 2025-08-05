@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BlazeWing Hostinger</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* RESET */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: #010521; /* very dark blue */
+      color: #a3c5ff;
+      min-height: 100vh;
+      line-height: 1.6;
+      user-select: none;
+    }
+    a {
+      color: #59aaff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    a:hover {
+      color: #94c8ff;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      background: #030b2f;
+      padding: 18px 60px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      border-bottom: 1.5px solid #0746d7;
+      z-index: 1000;
+      box-shadow: 0 0 30px #0845dd88;
+      user-select: none;
+    }
+    nav a {
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 8px 16px;
+      border-radius: 16px;
+      color: #a3c5ffcc;
+      text-transform: uppercase;
+      box-shadow: 0 0 12px #1a2c6e88;
+      transition: all 0.35s ease;
+      position: relative;
+    }
+    nav a:hover {
+      color: #a7d0ff;
+      box-shadow:
+        0 0 18px #3399ff,
+        0 0 30px #5eb3ff,
+        0 0 45px #81c3ff;
+      background: #07218c33;
+      text-shadow: 0 0 6px #82b7ff;
+    }
+
+    /* HERO */
+    section.hero {
+      height: 100vh;
+      background: linear-gradient(135deg, #020a36 0%, #02102f 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      user-select: none;
+    }
+    /* Animated glowing title */
+    section.hero h1 {
+      font-size: 5rem;
+      font-weight: 900;
+      color: #3d7fff;
+      text-shadow:
+        0 0 10px #1e40ff,
+        0 0 20px #3d7fff,
+        0 0 40px #597fff,
+        0 0 70px #426cff,
+        0 0 90px #1a2fff;
+      animation: glowPulse 3s ease-in-out infinite alternate;
+      letter-spacing: 4px;
+      user-select: none;
+    }
+    @keyframes glowPulse {
+      0%, 100% {
+        text-shadow:
+          0 0 10px #1e40ff,
+          0 0 20px #3d7fff,
+          0 0 40px #597fff,
+          0 0 70px #426cff,
+          0 0 90px #1a2fff;
+        color: #3d7fff;
+      }
+      50% {
+        text-shadow:
+          0 0 25px #1e40ff,
+          0 0 35px #4a75ff,
+          0 0 60px #7aa9ff,
+          0 0 90px #3f70ff,
+          0 0 110px #527cff;
+        color: #5599ff;
+      }
+    }
+    section.hero p {
+      margin-top: 25px;
+      max-width: 600px;
+      font-size: 1.3rem;
+      color: #aac3ffbb;
+      user-select: none;
+      letter-spacing: 0.04em;
+    }
+    section.hero a {
+      margin-top: 40px;
+      padding: 16px 50px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: #345eff;
+      border-radius: 40px;
+      color: white;
+      box-shadow:
+        0 0 20px #507aff,
+        0 0 50px #719aff;
+      transition: all 0.3s ease;
+      user-select: none;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    section.hero a:hover {
+      background: #507aff;
+      box-shadow:
+        0 0 35px #7aa2ff,
+        0 0 75px #a3bbff;
+      transform: scale(1.05);
+    }
+
+    /* SECTIONS GENERAL */
+    section {
+      max-width: 1000px;
+      margin: 80px auto;
+      background: #04113e;
+      padding: 35px 30px;
+      border-radius: 24px;
+      box-shadow:
+        0 0 15px #1c2d81aa,
+        inset 0 0 30px #0c1a5d99;
+      color: #b7c9ffcc;
+      user-select: none;
+    }
+    section h2 {
+      font-size: 2.8rem;
+      color: #7299ff;
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: 900;
+      letter-spacing: 1.7px;
+      text-shadow:
+        0 0 10px #3c63ff,
+        0 0 20px #5a8bff;
+    }
+
+    /* GRID for cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 30px;
+    }
+
+    /* CARD style */
+    .card {
+      background: #0b1a67;
+      padding: 25px 30px;
+      border-radius: 20px;
+      box-shadow:
+        0 0 12px #2a4fffaa,
+        inset 0 0 20px #16317f88;
+      color: #bdd3ff;
+      transition: all 0.3s ease;
+      cursor: default;
+      user-select: none;
+    }
+    .card:hover {
+      box-shadow:
+        0 0 40px #4b77ffcc,
+        inset 0 0 35px #2350ccbb;
+      color: #dbe6ff;
+      transform: scale(1.07);
+    }
+    .card h3 {
+      margin-bottom: 15px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #8ab3ff;
+      text-shadow: 0 0 10px #5d7fffcc;
+    }
+    .card p {
+      font-size: 1.1rem;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      color: #aecbffbb;
+    }
+
+    /* TESTIMONIALS */
+    .testimonial {
+      background: #072165dd;
+      border-left: 5px solid #3e5bff;
+      padding: 22px 28px;
+      font-style: italic;
+      color: #bbd1ff;
+      box-shadow:
+        0 0 15px #3d65ff99,
+        inset 0 0 25px #1a2e7fbb;
+      border-radius: 18px;
+      margin-bottom: 22px;
+      font-size: 1.1rem;
+      user-select: none;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .testimonial:hover {
+      box-shadow:
+        0 0 40px #4b7fffdd,
+        inset 0 0 40px #2243c3cc;
+      color: #d3e1ff;
+    }
+    .testimonial::before {
+      content: "“";
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      font-size: 4rem;
+      font-weight: 900;
+      color: #5e8bffcc;
+      font-family: serif;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+
+    /* MEET OUR TEAM */
+    .team-grid {
+      gap: 40px;
+    }
+    .team-card {
+      text-align: center;
+      background: #0b1a5e;
+      padding: 40px 25px 45px;
+      border-radius: 24px;
+      box-shadow:
+        0 0 20px #3a58ffcc,
+        inset 0 0 30px #1a2e8ccc;
+      transition: all 0.3s ease;
+      color: #a8bfffcc;
+      user-select: none;
+      cursor: default;
+      position: relative;
+    }
+    .team-card:hover {
+      box-shadow:
+        0 0 60px #5e7affcc,
+        inset 0 0 50px #2a4db8cc;
+      transform: translateY(-9px);
+      color: #d4e0ff;
+    }
+    .avatar-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: visible;
+    }
+    .avatar-wrapper img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 4px solid #3f65ff;
+      box-shadow:
+        0 0 25px #3f65ffbb,
+        0 0 50px #597fffcc;
+      object-fit: cover;
+      position: relative;
+      z-index: 2;
+      background: #071646;
+      transition: transform 0.4s ease;
+      user-select: none;
+    }
+    .avatar-wrapper:hover img {
+      transform: scale(1.13);
+    }
+    .glow-ring {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid #4a7aff44;
+      box-shadow:
+        0 0 30px #497fffbb,
+        0 0 70px #3f64ffcc,
+        0 0 90px #597fffcc;
+      animation: pulseRing 3.5s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes pulseRing {
+      0%, 100% {
+        box-shadow:
+          0 0 20px #3f65ff88,
+          0 0 40px #517fffbb,
+          0 0 60px #517fffcc;
+      }
+      50% {
+        box-shadow:
+          0 0 40px #3f65ffcc,
+          0 0 60px #426effcc,
+          0 0 100px #416effcc;
+      }
+    }
+    #team h3 {
+      font-size: 2.0rem;
+      margin: 15px 0 6px;
+      color: #6797ff;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px #597fffcc;
+      transition: color 0.4s ease;
+    }
+    #team p {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #9ebaffcc;
+      transition: color 0.4s ease;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #030a2c;
+      padding: 30px 20px;
+      text-align: center;
+      color: #6797ffcc;
+      font-family: 'Orbitron', sans-serif;
+      border-top: 1.5px solid #4c6affaa;
+      box-shadow: 0 -2px 15px #3e65ff55 inset;
+      user-select: none;
+      margin-top: 70px;
+    }
+    footer p {
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    footer a {
+      color: #a7c7ffcc;
+      text-decoration: underline;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+      user-select: text;
+    }
+    footer a:hover {
+      color: #bbd4ff;
+      text-shadow: 0 0 15px #9ec1ff;
+    }
+    .footer-love {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #426affcc;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      section.hero h1 {
+        font-size: 3.7rem;
+      }
+      section.hero p {
+        font-size: 1.1rem;
+      }
+      nav {
+        padding: 14px 25px;
+        gap: 24px;
+      }
+      nav a {
+        font-size: 1rem;
+        padding: 6px 12px;
+      }
+      section {
+        margin: 60px 15px;
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Enchanted Navbar -->
+<nav class="enchanted-navbar">
+    <span>BlazeWing host</span>
+    
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="support.html">Support</a></li>
+    <li><a href="servers.html">Servers</a></li>
+    <li id="authLinks">
+      <a href="login.html" id="loginLink">Login</a>
+      <a href="signup.html" id="signupLink">Signup</a>
+    </li>
+    <li id="profileLink" class="hidden">
+      <a href="profile.html" id="profileEmail">👤</a>
+    </li>
+  </ul>
+</nav>
+
+  </div>
+</nav>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDrmkHrwzA6tLtuVRbRR8TeqgCTDMDHeuc",
+    authDomain: "dragon-ghost-hosting.firebaseapp.com",
+    projectId: "dragon-ghost-hosting",
+    appId: "1:1014319371596:web:1c8455b5b211bdea87ebe9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  const loginBtn = document.getElementById('loginBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const userEmail = document.getElementById('userEmail');
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      loginBtn.style.display = 'none';
+      profileMenu.classList.remove('hidden');
+      userEmail.textContent = user.email;
+    } else {
+      loginBtn.style.display = 'block';
+      profileMenu.classList.add('hidden');
+    }
+  });
+
+  loginBtn.addEventListener('click', () => {
+    window.location.href = "login.html"; // Redirect to login page
+  });
+
+  function logout() {
+    auth.signOut().then(() => {
+      location.reload();
+    });
+  }
+</script>
+
+
+
+  <section class="hero" id="hero">
+    <h1>BlazeWing Hostinger</h1>
+      <div class="logo">
+    <img src="file:///C:/Users/UOP/Downloads/blazewing_logo.gif" alt="Logo">
+    <p>
+      Game server hosting powered by neon tech and ghostly speed.<br />
+      Best Sri Lankan Game Server Hosting with low budget. High quality Servers.<br />
+      GET YOUR SERVER NOW!
+    </p>
+    <a href="#features">Start Hosting</a>
+  </section>
+
+  <section id="why-choose-us">
+    <h2>Why Choose Us</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>24/7 Support</h3>
+        <p>We’re always here to help, no matter the hour.</p>
+      </div>
+      <div class="card">
+        <h3>Affordable Plans</h3>
+        <p>Get premium hosting services without breaking your budget.</p>
+      </div>
+      <div class="card">
+        <h3>Instant Setup</h3>
+        <p>Start your server immediately with our lightning-fast deployment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>High Performance Servers</h3>
+        <p>Our servers utilize SSD storage and the latest hardware for smooth gameplay.</p>
+      </div>
+      <div class="card">
+        <h3>Multiple Game Support</h3>
+        <p>Host Minecraft, ARK, Rust, and many other popular games with ease.</p>
+      </div>
+      <div class="card">
+        <h3>Custom Control Panel</h3>
+        <p>Manage your servers effortlessly through our user-friendly dashboard.</p>
+      </div>
+      <div class="card">
+        <h3>Automatic Backups</h3>
+        <p>Never lose progress with scheduled backups and quick restore options.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Meet Our Team</h2>
+    <div class="grid team-grid">
+      <div class="card team-card">
+        <div class="avatar-wrapper">
+          <img src="https://i.pravatar.cc/150?img=12" alt="Dark Shadow SL" />
+          <div class="glow-ring"></div>
+        </div>
+        <h3>Dark Shadow SL</h3>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="card team-card">
+        <div class="avatar-wrapper">
+          <img src="https://i.pravatar.cc/150?img=25" alt="Neon Nova" />
+          <div class="glow-ring"></div>
+        </div>
+        <h3>Neon Nova</h3>
+        <p>Lead Developer</p>
+      </div>
+      <div class="card team-card">
+        <div class="avatar-wrapper">
+          <img src="https://i.pravatar.cc/150?img=45" alt="Blue Phantom" />
+          <div class="glow-ring"></div>
+        </div>
+        <h3>Blue Phantom</h3>
+        <p>UI/UX Designer</p>
+      </div>
+      <div class="card team-card">
+        <div class="avatar-wrapper">
+          <img src="https://i.pravatar.cc/150?img=65" alt="Cyber Wave" />
+          <div class="glow-ring"></div>
+        </div>
+        <h3>Cyber Wave</h3>
+        <p>Marketing Specialist</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="users-ideas">
+    <h2>What Our Users Say</h2>
+    <div class="testimonial">"BlazeWing Hostinger gave me the best server performance I've ever experienced!" — <strong>Ravi K.</strong></div>
+<div class="testimonial">"Affordable and powerful. I run my Minecraft world 24/7!" — <strong>Madushan G.</strong></div>
+<div class="testimonial">"The support team actually cares. Helped me fix my modded server fast!" — <strong>Isuru D.</strong></div>
+<footer class="enchanted-footer">
+  <div class="footer-glow-bg"></div>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <h2><span class="glow-text">BlazeWing</span> Hostinger</h2>
+      <p>Powering your game worlds with speed, style, and glowing support.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="servers.html">Servers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Support</h3>
+      <p>Email: <a href="ds.darkshadowsl@gmail.com">ds.darkshadowsl@gmail.com</a></p>
+      <a href="https://discord.gg/qghyg5XC" target="_blank" class="discord-button">
+  <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f47b.svg" alt="Discord Ghost" width="20" />
+  Join our Discord
+</a>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>🚀 © 2025 BlazeWing Hostinger. All Rights Reserved.</p>
+    <p>Made with 💜 + ⚡ in Sri Lanka.</p>
+  </div>
+</footer>

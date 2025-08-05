@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Server - Dragon Ghost Hosting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background: linear-gradient(to right, #0a0a23, #0f172a);
+      font-family: 'Arial', sans-serif;
+      color: white;
+    }
+    .glow {
+      text-shadow: 0 0 8px #00f6ff, 0 0 20px #00f6ff;
+    }
+    .neon-input {
+      background-color: #001025;
+      border: 2px solid #00cfff;
+      color: #00e5ff;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+    .neon-input:focus {
+      border-color: #00ffff;
+      box-shadow: 0 0 10px #00ffff;
+    }
+    .neon-button {
+      background-color: #00cfff;
+      color: #001025;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 0 20px #00cfff;
+      transition: background-color 0.3s ease;
+    }
+    .neon-button:hover {
+      background-color: #00ffff;
+      box-shadow: 0 0 30px #00ffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-8">
+
+  <h1 class="text-5xl font-bold glow mb-10">Create Your Server</h1>
+
+  <form class="bg-blue-900 p-8 rounded-xl w-full max-w-lg" id="create-server-form">
+
+    <label class="block mb-4">
+      <span class="block mb-1 font-semibold">Server Name</span>
+      <input type="text" name="serverName" required placeholder="My Awesome Server" class="neon-input w-full" />
+    </label>
+
+    <label class="block mb-4">
+      <span class="block mb-1 font-semibold">Game</span>
+      <select name="gameType" required class="neon-input w-full">
+        <option value="" disabled selected>Select Game</option>
+        <option value="minecraft">Minecraft</option>
+        <option value="ark">ARK: Survival Evolved</option>
+        <option value="csgo">CS:GO</option>
+        <option value="valheim">Valheim</option>
+      </select>
+    </label>
+
+    <label class="block mb-6">
+      <span class="block mb-1 font-semibold">RAM (GB)</span>
+      <select name="ram" required class="neon-input w-full">
+        <option value="" disabled selected>Select RAM</option>
+        <option value="1">1 GB</option>
+        <option value="2">2 GB</option>
+        <option value="4">4 GB</option>
+        <option value="8">8 GB</option>
+        <option value="16">16 GB</option>
+      </select>
+    </label>
+
+    <button type="submit" class="neon-button w-full text-xl">Create Server</button>
+  </form>
+
+  <script>
+    document.getElementById('create-server-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Collect form data
+      const serverName = this.serverName.value.trim();
+      const gameType = this.gameType.value;
+      const ram = this.ram.value;
+
+      // Basic validation (you can expand)
+      if (!serverName || !gameType || !ram) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      // TODO: Connect with backend API to create server
+      alert(`Creating server:\nName: ${serverName}\nGame: ${gameType}\nRAM: ${ram} GB`);
+
+      // For now, reset form
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
+<footer style="
+  background: #0a0a23;
+  padding: 30px 20px;
+  text-align: center;
+  color: #00f6ff;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow: 0 -2px 10px #00f6ff99 inset;
+  border-top: 2px solid #00f6ff;
+">
+  <p style="margin: 0; font-size: 14px;">
+    &copy; 2025 Dragon Ghost Hosting. All rights reserved.
+  </p>
+  <p style="margin: 10px 0 5px; font-size: 14px; font-weight: 600;">
+    Contact Emails:
+  </p>
+  <p style="margin: 0; font-size: 14px;">
+    <a href="mailto:buddhimasasmitha@gmail.com" style="color: #00f6ff; text-decoration: underline;">buddhimasasmitha@gmail.com</a><br />
+    <a href="mailto:ds.darkshadowsl@gmail.com" style="color: #00f6ff; text-decoration: underline;">ds.darkshadowsl@gmail.com</a><br />
+    <a href="mailto:extrawhat503@gmail.com" style="color: #00f6ff; text-decoration: underline;">extrawhat503@gmail.com</a>
+  </p>
+  <p style="margin: 10px 0 0; font-size: 12px; color: #008db8;">
+    Made with &#10084; and neon magic.
+  </p>
+</footer>

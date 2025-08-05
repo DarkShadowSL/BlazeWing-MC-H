@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | BlazeWing Hostinger</title>
+  <link rel="stylesheet" href="about.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🔥 BlazeWing <span>Hostinger</span></div>
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+    <span>Dragon Ghost Hosting</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <div class="auth-section">
+    <button id="loginBtn" class="btn neon-btn">Login / Sign Up</button>
+    <div id="profileMenu" class="profile-menu hidden">
+      <span id="userEmail"></span>
+      <a href="profile.html" class="btn neon-small">View Profile</a>
+      <button onclick="logout()" class="btn neon-small">Logout</button>
+    </div>
+  </div>
+</nav>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDrmkHrwzA6tLtuVRbRR8TeqgCTDMDHeuc",
+    authDomain: "dragon-ghost-hosting.firebaseapp.com",
+    projectId: "dragon-ghost-hosting",
+    appId: "1:1014319371596:web:1c8455b5b211bdea87ebe9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  const loginBtn = document.getElementById('loginBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const userEmail = document.getElementById('userEmail');
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      loginBtn.style.display = 'none';
+      profileMenu.classList.remove('hidden');
+      userEmail.textContent = user.email;
+    } else {
+      loginBtn.style.display = 'block';
+      profileMenu.classList.add('hidden');
+    }
+  });
+
+  loginBtn.addEventListener('click', () => {
+    window.location.href = "login.html"; // Redirect to login page
+  });
+
+  function logout() {
+    auth.signOut().then(() => {
+      location.reload();
+    });
+  }
+</script>
+
+  </header>
+
+  <section class="about-hero">
+    <h1 class="glow-text">About BlazeWing Hostinger</h1>
+    <p>We bring the 🔥 to your game servers with unmatched performance, support, and style.</p>
+  </section>
+
+  <section class="mission-section">
+    <h2 class="glow-subtitle">🔥 Our Mission</h2>
+    <p>
+      Our goal is to provide blazing-fast and ultra-reliable game hosting for everyone. Whether you're starting
+      a Minecraft server or hosting large communities, BlazeWing is your trusted partner in power and performance.
+    </p>
+  </section>
+
+  <section class="vision-section">
+    <h2 class="glow-subtitle">🌌 Our Vision</h2>
+    <p>
+      We envision a world where game hosting is not only powerful and scalable but also beautiful and effortless.
+      BlazeWing aims to build a future where every gamer can host their dream server with one click, zero stress,
+      and full freedom.
+    </p>
+  </section>
+
+  <section class="team-section">
+    <h2 class="glow-subtitle">🌟 Meet Our Team</h2>
+    <div class="team-cards">
+      <div class="card">
+        <img src="https://i.ibb.co/ZMpjLq9/avatar1.png" alt="Founder Logo">
+        <h3>DarkShadowSL</h3>
+        <p>Founder & Lead Developer</p>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/YRWMRxX/avatar2.png" alt="Designer">
+        <h3>NovaByte</h3>
+        <p>UI/UX Designer</p>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/kM1BnvW/avatar3.png" alt="Support Lead">
+        <h3>EchoFrost</h3>
+        <p>Support & Community Lead</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="terms-section">
+    <h2 class="glow-subtitle">📜 Terms & Policy</h2>
+    <p>
+      BlazeWing Hostinger is committed to providing a safe, fair, and transparent hosting experience.
+      By using our platform, you agree to our <strong>Terms of Service</strong> which include respecting server rules,
+      avoiding abuse, and ensuring legal content. We also value your privacy — your data is protected under
+      our <strong>Privacy Policy</strong>. We never share your personal info without permission.
+    </p>
+  </section>
+
+  <footer class="enchanted-footer">
+    <p>© 2025 BlazeWing Hostinger. Crafted with 🔥 and 🧊 | <a href="/privacy.html">Privacy</a> | <a href="/terms.html">Terms</a></p>
+  </footer>
+</body>
+</html>

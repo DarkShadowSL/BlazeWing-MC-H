@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout - Phantom Plan</title>
+  <script src="https://www.paypal.com/sdk/js?client-id=AZaAPPMOmY3pgZSQ2Dvbr7pX8t-zbiUnSjytSn5rUfPa0Z4UmGGy-0yhD5V1Hw225hXDz3jO0uh6kJq9&currency=USD"></script>
+  <style>
+    body {
+      background: #0a0a23;
+      color: white;
+      text-align: center;
+      padding: 50px;
+      font-family: 'Arial', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="text-4xl mb-5">Checkout - Phantom Plan ($20)</h1>
+  <div id="paypal-button-container"></div>
+
+  <script>
+    paypal.Buttons({
+      createOrder: function (data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            amount: {
+              value: '20.00'
+            },
+            description: "Phantom Plan - Dragon Ghost Hosting"
+          }]
+        });
+      },
+      onApprove: function (data, actions) {
+        return actions.order.capture().then(function (details) {
+          alert('Payment completed by ' + details.payer.name.given_name);
+          window.location.href = "create-server.html";
+        });
+      }
+    }).render('#paypal-button-container');
+  </script>
+</body>
+</html>
+<footer style="
+  background: #0a0a23;
+  padding: 30px 20px;
+  text-align: center;
+  color: #00f6ff;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow: 0 -2px 10px #00f6ff99 inset;
+  border-top: 2px solid #00f6ff;
+">
+  <p style="margin: 0; font-size: 14px;">
+    &copy; 2025 Dragon Ghost Hosting. All rights reserved.
+  </p>
+  <p style="margin: 10px 0 5px; font-size: 14px; font-weight: 600;">
+    Contact Emails:
+  </p>
+  <p style="margin: 0; font-size: 14px;">
+    <a href="mailto:buddhimasasmitha@gmail.com" style="color: #00f6ff; text-decoration: underline;">buddhimasasmitha@gmail.com</a><br />
+    <a href="mailto:ds.darkshadowsl@gmail.com" style="color: #00f6ff; text-decoration: underline;">ds.darkshadowsl@gmail.com</a><br />
+    <a href="mailto:extrawhat503@gmail.com" style="color: #00f6ff; text-decoration: underline;">extrawhat503@gmail.com</a>
+  </p>
+  <p style="margin: 10px 0 0; font-size: 12px; color: #008db8;">
+    Made with &#10084; and neon magic.
+  </p>
+</footer>

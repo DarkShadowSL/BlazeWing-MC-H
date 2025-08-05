@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Public Servers | BlazeWing Hostinger</title>
+  <link rel="stylesheet" href="servers.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Poppins&display=swap" rel="stylesheet">
+</head>
+<script>
+  document.getElementById('serverForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert("✅ Your server has been submitted for review! (This is a demo)");
+    this.reset(); // Clear form
+  });
+</script>
+<body>
+  <header class="navbar">
+    <div class="logo">🔥 BlazeWing <span>Hostinger</span></div>
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+    <span>Dragon Ghost Hosting</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <div class="auth-section">
+    <button id="loginBtn" class="btn neon-btn">Login / Sign Up</button>
+    <div id="profileMenu" class="profile-menu hidden">
+      <span id="userEmail"></span>
+      <a href="profile.html" class="btn neon-small">View Profile</a>
+      <button onclick="logout()" class="btn neon-small">Logout</button>
+    </div>
+  </div>
+</nav>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDrmkHrwzA6tLtuVRbRR8TeqgCTDMDHeuc",
+    authDomain: "dragon-ghost-hosting.firebaseapp.com",
+    projectId: "dragon-ghost-hosting",
+    appId: "1:1014319371596:web:1c8455b5b211bdea87ebe9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  const loginBtn = document.getElementById('loginBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const userEmail = document.getElementById('userEmail');
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      loginBtn.style.display = 'none';
+      profileMenu.classList.remove('hidden');
+      userEmail.textContent = user.email;
+    } else {
+      loginBtn.style.display = 'block';
+      profileMenu.classList.add('hidden');
+    }
+  });
+
+  loginBtn.addEventListener('click', () => {
+    window.location.href = "login.html"; // Redirect to login page
+  });
+
+  function logout() {
+    auth.signOut().then(() => {
+      location.reload();
+    });
+  }
+</script>
+
+  </header>
+
+  <section class="servers-hero">
+    <h1 class="glow-text">🌍 Community Servers</h1>
+    <p>Explore public game servers powered by BlazeWing users.</p>
+  </section>
+
+  <section class="search-bar">
+    <input type="text" placeholder="Search by game, IP, or owner...">
+    <button>🔍 Search</button>
+  </section>
+
+  <section class="server-list">
+    <div class="server-card">
+      <h2>MegaCraft World</h2>
+      <p><strong>IP:</strong> play.megacraft.net</p>
+      <p><strong>Game:</strong> Minecraft</p>
+      <p><strong>Owner:</strong> Madushan G.</p>
+      <p><strong>Status:</strong> <span class="online">Online</span></p>
+    </div>
+
+    <div class="server-card">
+      <h2>ARK Survivors</h2>
+      <p><strong>IP:</strong> ark.blazewing.com</p>
+      <p><strong>Game:</strong> ARK: Survival Evolved</p>
+      <p><strong>Owner:</strong> EchoFrost</p>
+      <p><strong>Status:</strong> <span class="offline">Offline</span></p>
+    </div>
+
+    <div class="server-card">
+      <h2>PixelVerse RPG</h2>
+      <p><strong>IP:</strong> rpg.pixelverse.gg</p>
+      <p><strong>Game:</strong> Minecraft (Modded)</p>
+      <p><strong>Owner:</strong> NovaByte</p>
+      <p><strong>Status:</strong> <span class="online">Online</span></p>
+    </div>
+  </section>
+
+  <footer class="enchanted-footer">
+    <p>© 2025 BlazeWing Hostinger | Made with 🔥 | <a href="/discord">Join Discord</a></p>
+  </footer>
+</body>
+</html>
+<section class="add-server">
+  <h2 class="glow-text">🚀 Submit Your Server</h2>
+  <form id="serverForm">
+    <input type="text" name="name" placeholder="Server Name" required>
+    <input type="text" name="ip" placeholder="IP Address" required>
+    <input type="text" name="game" placeholder="Game (e.g. Minecraft)" required>
+    <input type="text" name="owner" placeholder="Owner Name" required>
+    <select name="status" required>
+      <option value="">-- Status --</option>
+      <option value="Online">Online</option>
+      <option value="Offline">Offline</option>
+    </select>
+    <button type="submit">Add Server</button>
+  </form>
+</section>

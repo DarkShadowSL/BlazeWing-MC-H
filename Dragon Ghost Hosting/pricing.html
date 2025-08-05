@@ -1,0 +1,307 @@
+<!-- Navbar Start -->
+<nav class="flex items-center justify-between px-6 py-4 bg-blue-950 text-white shadow-lg">
+<nav style="background: #0a0a23; padding: 15px; display: flex; justify-content: center; gap: 30px;">
+  <a href="index.html" style="color: #00f6ff; text-decoration: none; font-weight: bold; font-family: 'Orbitron', sans-serif;">
+    Home
+  </a>
+  <a href="about.html" style="color: #00f6ff; text-decoration: none; font-weight: bold; font-family: 'Orbitron', sans-serif;">
+    About
+  </a>
+  <a href="pricing.html" style="color: #00f6ff; text-decoration: none; font-weight: bold; font-family: 'Orbitron', sans-serif;">
+    Pricing
+  </a>
+
+  <div id="nav-links">
+    <!-- Links will be inserted here by Firebase -->
+  </div>
+</nav>
+
+
+  </div>
+</nav>
+<!-- Firebase App -->
+<script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.1/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDrmkHrwzA6tLtuVRbRR8TeqgCTDMDHeuc",
+    authDomain: "dragon-ghost-hosting.firebaseapp.com",
+    projectId: "dragon-ghost-hosting",
+    storageBucket: "dragon-ghost-hosting.appspot.com",
+    messagingSenderId: "1014319371596",
+    appId: "1:1014319371596:web:1c8455b5b211bdea87ebe9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  // Update navbar based on auth state
+  auth.onAuthStateChanged(user => {
+    const nav = document.getElementById("nav-links");
+    if (user) {
+      nav.innerHTML = `
+        <span style="margin-right: 15px;">👤 ${user.email}</span>
+        <button onclick="logout()" style="background:#ff5050;color:#fff;border:none;padding:8px 14px;border-radius:5px;cursor:pointer;">Logout</button>
+      `;
+    } else {
+      nav.innerHTML = `
+        <a href="signup.html" style="color:#00ffff;margin-right:20px;text-decoration:none;">Sign Up</a>
+        <a href="login.html" style="color:#00ffff;text-decoration:none;">Login</a>
+      `;
+    }
+  });
+
+  function logout() {
+    auth.signOut().then(() => {
+      alert("Logged out!");
+      location.reload();
+    });
+  }
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dragon Ghost - Plans</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #020024, #090979, #00d4ff);
+    font-family: 'Poppins', sans-serif;
+    color: #e0f7fa;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* Title fixed on top */
+  .title-container {
+    padding: 2rem 1rem;
+    text-align: center;
+    user-select: none;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow:
+      0 0 15px #00d4ff,
+      inset 0 0 10px #00bcd4;
+  }
+
+  .title-container h1 {
+    font-weight: 600;
+    font-size: 3rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #00e5ff;
+    text-shadow:
+      0 0 8px #00e5ff,
+      0 0 15px #00bcd4;
+    margin: 0;
+  }
+
+  /* Horizontal container for cards */
+  .plans-container {
+    flex: 1 1 auto;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 2rem 3rem;
+    gap: 2rem;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  /* Card style */
+  .plan {
+    scroll-snap-align: center;
+    flex: 0 0 320px;
+    background: rgba(0, 229, 255, 0.1);
+    border-radius: 20px;
+    box-shadow:
+      0 0 25px #00e5ff,
+      inset 0 0 40px #00bcd4;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #e0f7fa;
+    position: relative;
+  }
+
+  .plan:hover {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 45px #00e5ff,
+      inset 0 0 60px #00bcd4;
+  }
+
+  /* Optional highlight for some plans */
+  .highlight {
+    box-shadow:
+      0 0 50px #00e5ff,
+      inset 0 0 80px #00bcd4;
+  }
+
+  h2 {
+    font-weight: 600;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00bcd4;
+  }
+
+  .price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #00f9ff;
+  }
+
+  .price small {
+    font-size: 1rem;
+    color: #80deea;
+  }
+
+  .features {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    color: #a7ffeb;
+  }
+
+  a.btn {
+    display: inline-block;
+    background: #00e5ff;
+    color: #002f34;
+    font-weight: 700;
+    padding: 0.9rem 3rem;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 0 20px #00bcd4;
+    transition: background-color 0.3s ease;
+  }
+
+  a.btn:hover {
+    background: #00bcd4;
+    color: #001f21;
+  }
+
+  .badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #00e5ff;
+    color: #002f34;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 0 10px #00bcd4;
+  }
+
+  @media (max-width: 480px) {
+    .plans-container {
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .plan {
+      flex: 0 0 280px;
+      padding: 2rem 1.5rem;
+    }
+    h2 {
+      font-size: 1.6rem;
+    }
+    .price {
+      font-size: 2rem;
+    }
+    .features {
+      font-size: 0.9rem;
+    }
+    a.btn {
+      padding: 0.7rem 2rem;
+      font-size: 0.9rem;
+    }
+    .badge {
+      top: 0.7rem;
+      right: 0.7rem;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="title-container">
+    <h1>Dragon Ghost - Plans</h1>
+  </div>
+
+  <div class="plans-container">
+    <section class="plan highlight" id="wraith">
+      <h2>Wraith</h2>
+      <div class="price">$5.99 <small>/ month</small></div>
+      <div class="features">
+        4 GB RAM<br />
+        50 GB SSD Storage<br />
+        1 CPU Core<br />
+        Unlimited Bandwidth
+      </div>
+      <a href="wraith-checkout.html" class="btn">Choose Plan</a>
+    </section>
+
+    <section class="plan" id="specter">
+      <h2>Specter</h2>
+      <div class="price">$9.99 <small>/ month</small></div>
+      <div class="features">
+        8 GB RAM<br />
+        100 GB SSD Storage<br />
+        1 CPU Core<br />
+        Unlimited Bandwidth
+      </div>
+      <a href="specter-checkout.html" class="btn">Choose Plan</a>
+    </section>
+
+    <section class="plan" id="phantom">
+      <h2>Phantom</h2>
+      <div class="badge">Popular</div>
+      <div class="price">$19.99 <small>/ month</small></div>
+      <div class="features">
+        16 GB RAM<br />
+        200 GB SSD Storage<br />
+        2 CPU Cores<br />
+        Unlimited Bandwidth
+      </div>
+      <a href="phantom-checkout.html" class="btn">Choose Plan</a>
+    </section>
+
+    <section class="plan highlight" id="ghostfire">
+      <h2>Ghostfire</h2>
+      <div class="price">$49.99 <small>/ month</small></div>
+      <div class="features">
+        32 GB RAM<br />
+        500 GB SSD Storage<br />
+        4 CPU Cores<br />
+        Unlimited Bandwidth
+      </div>
+      <a href="checkout-ghostfire.html" class="btn">Choose Plan</a>
+    </section>
+
+    <section class="plan" id="hellstorm">
+      <h2>Hellstorm</h2>
+      <div class="price">$69.99 <small>/ month</small></div>
+      <div class="features">
+        64 GB RAM<br />
+        1 TB SSD Storage<br />
+        8 CPU Cores<br />
+        Unlimited Bandwidth
+      </div>
+      <a href="checkout-hellstorm.html" class="btn">Choose Plan</a>
+    </section>
+  </div>
+
+</body>
+</html>

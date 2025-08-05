@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Support | BlazeWing Hostinger</title>
+  <link rel="stylesheet" href="support.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="logo.png" alt="Logo">
+    <span>Dragon Ghost Hosting</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="support.html">Support</a></li>
+  </ul>
+  <div class="auth-section">
+    <button id="loginBtn" class="btn neon-btn">Login / Sign Up</button>
+    <div id="profileMenu" class="profile-menu hidden">
+      <span id="userEmail"></span>
+      <a href="profile.html" class="btn neon-small">View Profile</a>
+      <button onclick="logout()" class="btn neon-small">Logout</button>
+    </div>
+  </div>
+</nav>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDrmkHrwzA6tLtuVRbRR8TeqgCTDMDHeuc",
+    authDomain: "dragon-ghost-hosting.firebaseapp.com",
+    projectId: "dragon-ghost-hosting",
+    appId: "1:1014319371596:web:1c8455b5b211bdea87ebe9"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  const loginBtn = document.getElementById('loginBtn');
+  const profileMenu = document.getElementById('profileMenu');
+  const userEmail = document.getElementById('userEmail');
+
+  auth.onAuthStateChanged(user => {
+    if (user) {
+      loginBtn.style.display = 'none';
+      profileMenu.classList.remove('hidden');
+      userEmail.textContent = user.email;
+    } else {
+      loginBtn.style.display = 'block';
+      profileMenu.classList.add('hidden');
+    }
+  });
+
+  loginBtn.addEventListener('click', () => {
+    window.location.href = "login.html"; // Redirect to login page
+  });
+
+  function logout() {
+    auth.signOut().then(() => {
+      location.reload();
+    });
+  }
+</script>
+
+
+  <!-- SUPPORT FORM -->
+  <section class="support-container">
+    <h1 class="glow-title">Need Support?</h1>
+    <p class="tagline">The Enchanted Support Realm is Open 24/7 🔮</p>
+
+    <div class="form-box">
+      <form>
+        <label>Name</label>
+        <input type="text" placeholder="Your Name" required>
+        
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required>
+        
+        <label>Message</label>
+        <textarea placeholder="Tell us what’s wrong..." rows="6" required></textarea>
+        
+    <button type="submit" class="glow-button">Submit Question</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="faq-section">
+    <h2 class="glow-title">Frequently Asked Questions</h2>
+    <div class="faq-box">
+      <details>
+        <summary>✨ How fast is my server activated?</summary>
+        <p>BlazeWing servers ignite instantly upon payment.</p>
+      </details>
+      <details>
+        <summary>⚡ Can I upgrade my plan later?</summary>
+        <p>Yes, upgrade anytime via your enchanted dashboard.</p>
+      </details>
+      <details>
+        <summary>🌀 Do you support modded Minecraft?</summary>
+        <p>Yes! We support magic, mods, and everything in between.</p>
+      </details>
+      <details>
+        <summary>🔁 Do you offer refunds?</summary>
+        <p>We offer a 3-day magic-back guarantee on new purchases.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- SUPPORT HISTORY -->
+  <section class="support-history">
+    <h2 class="glow-title">Your Support History</h2>
+    <p>(Soon, you’ll be able to review all your past magical support tickets.)</p>
+  </section>
+
+  <!-- CHAT BUBBLE -->
+  <div class="chat-bubble" onclick="alert('Opening live chat portal...')">
+    💬
+  </div>
+
+</body>
+</html>
